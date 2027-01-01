@@ -53,8 +53,9 @@ src/
 │  └─ FunnelLayout.astro   lighter frame for the QR-only pages (no menu, not in Google)
 ├─ components/             pieces used on several pages
 │  ├─ Header.astro         top bar + phone/tablet menu
-│  ├─ VisualPanel.astro    gold panel with a line drawing, on the right of each first view
+│  ├─ VisualPanel.astro    gold panel with a line drawing, on the right of the first view (GIZA, Contacto, Solicitar reunión)
 │  ├─ CardArt.astro        small gold header of the cards
+│  ├─ Photo.astro          PCA's pictures, in the place of the gold panel or header (Inicio, Ecosistemas, Quiénes somos)
 │  ├─ ProcessSteps.astro   numbered steps 01–04
 │  ├─ CtaBand.astro        dark closing box with a button
 │  ├─ Footer.astro
@@ -72,6 +73,7 @@ src/
 │  ├─ ui.ts                shared texts: menu, buttons, footer, palette switch
 │  └─ pages/               the texts of each page, Spanish and English side by side
 ├─ assets/banners/         PCA's campaign pictures (Business Office, Salud, Autónomos)
+├─ assets/photos/          PCA's pictures of the site pages (December 2026)
 ├─ data/
 │  ├─ site.ts              firm name
 │  ├─ forms.ts             form settings: departments, buildings, booking links
@@ -107,6 +109,7 @@ src/
 | Style something on one page only | `src/styles/pages/<page>.scss` |
 | Change a department name, building or booking link | `src/data/forms.ts` |
 | Change a text inside the form card (both languages) | `src/i18n/forms.ts` |
+| Change a picture of Inicio, Ecosistemas or Quiénes somos | replace the file in `src/assets/photos/` (same name, 3:2, 1536 × 1024) |
 | Change which mistyped emails get "¿Querías decir…?" | `src/scripts/forms/email-hint.ts`, then `npm test` |
 | Connect a specialist's calendar | `calLink` in `src/data/forms.ts` |
 | Company details or a new provider on the privacy page | `src/data/legal.ts` |

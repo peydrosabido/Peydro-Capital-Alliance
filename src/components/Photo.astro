@@ -1,0 +1,26 @@
+---
+/* One of PCA's pictures, in the place of a gold panel (VisualPanel) or of a card's gold header (CardArt).
+     <Photo src={photo} place="hero" />   right of a page's first view, loaded at once
+     <Photo src={photo} place="card" />   top of a card, or left of a row card
+   Decorative: the title next to it says the same, so screen readers skip it.
+   Pictures: src/assets/photos/ (3:2, 1536 × 1024) · Styles: src/styles/components/_visual.scss */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  place: 'hero' | 'card';
+}
+
+const { src, place } = Astro.props;
+const hero = place === 'hero';
+---
+<Image
+  class={`${place}-photo`}
+  src={src}
+  alt=""
+  widths={[480, 720, 1080, src.width]}
+  sizes={hero ? '(max-width: 980px) 92vw, 480px' : '(max-width: 980px) 92vw, 380px'}
+  loading={hero ? 'eager' : 'lazy'}
+  fetchpriority={hero ? 'high' : 'auto'}
+/>

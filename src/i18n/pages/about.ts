@@ -10,7 +10,6 @@ const es = {
     eyebrow: 'Quiénes somos',
     title: 'Una empresa dedicada a <span class="serif-em">conectar capacidades</span> y aportar soluciones.',
     lead: 'Peydró Capital Alliance trabaja con ecosistemas existentes y desarrolla alianzas profesionales para facilitar acceso a conocimiento, orientación y recursos especializados.',
-    visual: ['PCA', 'Capital', 'Alliance'],
   },
   essence: {
     eyebrow: 'Nuestra razón de ser',
@@ -46,7 +45,6 @@ const en: typeof es = {
     eyebrow: 'About us',
     title: 'A company dedicated to <span class="serif-em">connecting capabilities</span> and providing solutions.',
     lead: 'Peydró Capital Alliance works with existing ecosystems and develops professional alliances to make specialised knowledge, guidance and resources easier to reach.',
-    visual: ['PCA', 'Capital', 'Alliance'],
   },
   essence: {
     eyebrow: 'Why we exist',
