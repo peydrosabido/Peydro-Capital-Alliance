@@ -2,15 +2,18 @@
 /* Home page layout, shared by both languages. Texts: src/i18n/pages/home.ts
    Routes: src/pages/index.astro (es) and src/pages/en/index.astro (en) */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CardArt from '../CardArt.astro';
 import CtaBand from '../CtaBand.astro';
+import Photo from '../Photo.astro';
 import ProcessSteps from '../ProcessSteps.astro';
-import VisualPanel from '../VisualPanel.astro';
 import type { Lang } from '../../i18n/config';
 import { pathFor } from '../../i18n/routes';
 import { home } from '../../i18n/pages/home';
 import { method } from '../../i18n/pages/method';
 import { url } from '../../utils/url';
+import heroPhoto from '../../assets/photos/inicio.jpg';
+import companiesPhoto from '../../assets/photos/empresas.jpg';
+import homesPhoto from '../../assets/photos/hogares.jpg';
+import alliancesPhoto from '../../assets/photos/alianzas.jpg';
 import '../../styles/pages/home.scss';
 
 interface Props {
@@ -21,9 +24,9 @@ const { lang } = Astro.props;
 const t = home[lang];
 const ecosystems = url(pathFor('ecosystems', lang));
 const cards = [
-  { ...t.lines.businessOffice, href: `${ecosystems}#business-office` },
-  { ...t.lines.homeOffice, href: `${ecosystems}#home-office` },
-  { ...t.lines.giza, href: url(pathFor('giza', lang)) },
+  { ...t.lines.businessOffice, photo: companiesPhoto, href: `${ecosystems}#business-office` },
+  { ...t.lines.homeOffice, photo: homesPhoto, href: `${ecosystems}#home-office` },
+  { ...t.lines.giza, photo: alliancesPhoto, href: url(pathFor('giza', lang)) },
 ];
 ---
 <BaseLayout lang={lang} page="home" description={t.description}>
@@ -40,7 +43,7 @@ const cards = [
           <a href={url(pathFor('giza', lang))} class="btn btn-ghost">{t.hero.giza} <span class="arrow">→</span></a>
         </div>
       </div>
-      <VisualPanel lines={t.hero.visual} motif="links" />
+      <Photo src={heroPhoto} place="hero" />
     </div>
   </section>
 
@@ -53,7 +56,7 @@ const cards = [
       <div class="cards">
         {cards.map((card, i) => (
           <article class="card clickable reveal" data-delay={i || undefined}>
-            <CardArt lines={[card.art]} />
+            <Photo src={card.photo} place="card" />
             <div class="card-body">
               <span class="card-eyebrow">{card.eyebrow}</span>
               <h3>{card.title}</h3>

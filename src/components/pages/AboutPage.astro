@@ -5,13 +5,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardArt from '../CardArt.astro';
 import CtaBand from '../CtaBand.astro';
 import PageHero from '../PageHero.astro';
+import Photo from '../Photo.astro';
 import ProcessSteps from '../ProcessSteps.astro';
-import VisualPanel from '../VisualPanel.astro';
 import type { Lang } from '../../i18n/config';
 import { pathFor } from '../../i18n/routes';
 import { about } from '../../i18n/pages/about';
 import { method } from '../../i18n/pages/method';
 import { ui } from '../../i18n/ui';
+import heroPhoto from '../../assets/photos/quienes-somos.jpg';
 
 interface Props {
   lang: Lang;
@@ -23,7 +24,7 @@ const t = about[lang];
 <BaseLayout lang={lang} page="about" title={t.title} description={t.description}>
   <PageHero eyebrow={t.hero.eyebrow} lead={t.hero.lead} hint={ui[lang].keepScrolling}>
     <Fragment set:html={t.hero.title} />
-    <VisualPanel slot="visual" lines={t.hero.visual} motif="rings" />
+    <Photo slot="visual" src={heroPhoto} place="hero" />
   </PageHero>
 
   <section class="sec">
